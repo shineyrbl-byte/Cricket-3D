@@ -4,6 +4,12 @@ A browser-based **3D cricket batting game** built with [Three.js](https://threej
 
 > One over. Six balls. Own the night.
 
+## 🌐 Play Online
+
+**[Play The Last Over — 3D Cricket Night](https://shineyrbl-byte.github.io/Cricket-3D/)**
+
+No installation is needed. Open the link in a modern browser, select **START INNINGS**, and play.
+
 ## ✨ Features
 
 - **3D night stadium** with a cricket pitch, stands, crowd, floodlights, and stadium atmosphere.

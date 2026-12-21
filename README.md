@@ -1,84 +1,70 @@
-# 🏏 The Last Over — 3D Cricket Night
+# 🏏 The Last Over: 3D Cricket
 
-A browser-based **3D cricket batting game** built with [Three.js](https://threejs.org/). Step into a night-stadium atmosphere, face a delivery, and try to make every shot count.
+A 3D cricket batting game that runs in the browser, styled like a TV broadcast. Pick your gap, choose to hit along the ground or over the top, time the swing, and chase the target.
 
-> One over. Six balls. Own the night.
+**[▶ Play it here](https://shineyrbl-byte.github.io/Cricket-3D/)** · nothing to install, works on desktop and mobile.
 
-## 🌐 Play Online
+## Features
 
-**[Play The Last Over — 3D Cricket Night](https://shineyrbl-byte.github.io/Cricket-3D/)**
+**Batting**
+- Aim anywhere from leg side to off side, and play each shot **lofted** or **along the ground**.
+- Timing decides the rest: early drags the ball to leg, late slices it to off, perfect goes the distance.
+- Every shot is simulated. Fielders run to where the ball will land, take or drop catches, and runs depend on how long they need.
 
-No installation is needed. Open the link in a modern browser, select **START INNINGS**, and play.
+**Bowling and rules**
+- Fast balls, inswingers, outswingers, yorkers, bouncers, slower balls, off breaks and leg breaks, with a speed gun.
+- Three field settings that change during the innings, shown live on the field map.
+- Wides, no-balls, free hits, strike rotation, a wicket limit and umpire signals.
+- Set a score or chase a target over 1, 2 or 5 overs, on Easy, Medium or Hard.
 
-## ✨ Features
+**Presentation**
+- Day, sunset and night, with a drifting-cloud sky, stars and floodlights.
+- Two-tier stadium with an animated crowd, flags, Mexican waves, LED boards and a working scoreboard.
+- Jointed players who run up, bowl, bat, field, cross for runs and celebrate.
+- Broadcast, behind-the-batter and side-on cameras, slow-motion replays, and a wagon wheel at the end.
+- Crowd and bat sounds made in the browser, plus optional spoken commentary.
+- Personal bests are saved on your device.
 
-- **3D night stadium** with a cricket pitch, stands, crowd, floodlights, and stadium atmosphere.
-- **Timing-based batting** — swing when the ball reaches the batting crease.
-- **Variable deliveries** with changing line, height, and speed.
-- **Live scoreboard** showing runs, wickets, overs, and balls remaining.
-- **Shot outcomes** including dot balls, runs, boundaries, sixes, and wickets.
-- **Big-hit replay** to watch your most recent four or six again.
-- **Responsive controls** for desktop and mobile browsers.
+## Controls
 
-## 🎮 How to Play
+| Action | Keyboard | Touch |
+|---|---|---|
+| Aim | `←` `→` or `A` `D` | Drag on the field |
+| Lofted / along the ground | `↑` / `↓` or `W` / `S` | **GROUND / LOFTED** button |
+| Swing | `Space` or click | **SWING** button |
+| Replay last boundary | `R` | ↻ |
+| Change camera | `C` | 🎥 |
+| Mute | `M` | 🔊 |
+| Pause | `P` or `Esc` | ⏸ |
 
-1. Open the game and select **START INNINGS**.
-2. Watch the incoming delivery.
-3. Press **Space** (desktop) or tap **SWING** (mobile) when the ball reaches you.
-4. Your timing affects the result — aim for a well-timed shot.
-5. Complete the six-ball over and see your final score.
+**Tip:** swing when the bar reaches the green zone, which is when the ball reaches the bat.
 
-| Action | Control |
-|---|---|
-| Swing the bat | `Space` / **SWING** button |
-| Replay the last boundary | **REPLAY HIT** button / `R` |
-| Start or restart | **START INNINGS** / **RESTART** |
-
-## 🚀 Run Locally
-
-The game is a single-page app. It imports Three.js as an ES module from jsDelivr, so an internet connection is required.
-
-Because the browser loads JavaScript modules, run it through a local web server rather than opening the HTML file directly.
-
-**Option 1 — Python**
+## Run locally
 
 ```bash
 git clone https://github.com/shineyrbl-byte/Cricket-3D.git
 cd Cricket-3D
-python3 -m http.server 8000
+python3 -m http.server 8000   # then open http://localhost:8000
+npm test                      # rules and physics tests (Node 20+, no install needed)
 ```
 
-Then visit [http://localhost:8000](http://localhost:8000).
+It needs a web server because it uses JavaScript modules, and an internet connection because Three.js and the fonts load from a CDN.
 
-**Option 2 — VS Code**
-
-Open the folder in VS Code and launch `index.html` using the Live Server extension.
-
-## 🧰 Built With
-
-- **HTML5** — page structure
-- **CSS3** — responsive HUD and visual styling
-- **JavaScript (ES Modules)** — game logic and animation
-- **Three.js** — 3D scene, lighting, stadium, and gameplay objects
-- **jsDelivr** — Three.js CDN delivery
-
-## 📁 Project Structure
+## How it is built
 
 ```text
-Cricket-3D/
-└── index.html    # Complete game: UI, styles, 3D scene, and game logic
+index.html         page, menus and scoreboard markup
+style.css          layout and broadcast graphics
+js/engine.js       rules, deliveries, ball physics and fielding (no graphics, fully testable)
+js/game.js         game flow, controls, cameras and effects
+js/stadium.js      sky, lighting, turf, stands and crowd
+js/players.js      jointed players and their poses
+js/audio.js        synthesised sound and commentary voice
+tests/             engine tests
 ```
 
-## 📝 Notes
+Plain JavaScript and [Three.js](https://threejs.org/), with no build step. Teams and sponsors are fictional.
 
-- No build step or package installation is required.
-- Three.js and the Google Fonts used by the interface are loaded from external CDNs.
-- Best experienced in a modern desktop or mobile browser with WebGL enabled.
-
-## 👩‍💻 Author
+## Author
 
 **[shineyrbl-byte](https://github.com/shineyrbl-byte)**
-
----
-
-If you enjoyed the game, consider giving the repository a ⭐!
